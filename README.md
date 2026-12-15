@@ -2,6 +2,15 @@
 
 BusGo is a full-stack academic web application that demonstrates online bus reservations using PHP and a relational database. Users can register, search for scheduled buses, select seats, enter passenger details, confirm demo bookings and download PDF tickets.
 
+## Live Demo
+
+[Open BusGo Website](https://busgo-booking.infinityfreeapp.com/)
+
+Accessible on mobile phones and laptops without installing any software.
+
+**Note:** This is an academic demonstration project. No real payments or travel reservations are processed.
+
+
 ## Features
 
 - Seven-city route network with AC and Non-AC buses.
