@@ -1,6 +1,6 @@
-
 <?php
 session_start();
+header("Cache-Control: no-store, private");
 require_once "config/db.php";
 
 if (!isset($_SESSION['user_id'])) {
@@ -380,6 +380,21 @@ button, .btn {
     text-align: center;
 }
 
+.demo-notice {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    color: #10243e;
+}
+
+.demo-notice strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
 </style>
 
 </head>
@@ -392,6 +407,15 @@ button, .btn {
 
 <div class="container">
 
+    <aside class="demo-notice" aria-label="Educational demonstration notice">
+        <strong>Academic Project - Educational Demo Only</strong>
+        BusGo is a student project, not a real bus booking service.
+        All bookings, fares and tickets are simulated. No real payments
+        or travel reservations are processed. Use fictional passenger
+        details only. Do not enter real names, phone numbers or email addresses.
+        Demo details are stored in the application's database.
+    </aside>
+
 <?php if (isset($booking)): ?>
 
     <div class="card">
@@ -400,7 +424,7 @@ button, .btn {
             ✓ Booking Successful!
         </h1>
 
-        <p>Your bus ticket has been booked.</p>
+        <p>Your simulated bus booking has been completed. This ticket is not valid for travel.</p>
 
         <h3>
             Booking ID: <?= (int)$booking['booking_id'] ?>
@@ -485,17 +509,18 @@ button, .btn {
                 Seat <?= e($seat) ?>
             </h2>
 
-            <label>Full Name</label>
+            <label>Full Name (Demo)</label>
             <input type="text"
                    name="passengers[<?= $i ?>][name]"
+                   placeholder="Example: Demo Passenger"
                    maxlength="100" required>
 
-            <label>Age</label>
+            <label>Age (Demo)</label>
             <input type="number"
                    name="passengers[<?= $i ?>][age]"
                    min="1" max="120" required>
 
-            <label>Gender</label>
+            <label>Gender (Demo)</label>
             <select name="passengers[<?= $i ?>][gender]"
                     required>
 
@@ -506,15 +531,17 @@ button, .btn {
 
             </select>
 
-            <label>Mobile Number</label>
+            <label>Mobile Number (Demo)</label>
             <input type="tel"
                    name="passengers[<?= $i ?>][phone]"
+                   placeholder="0000000000"
                    pattern="[0-9]{10}"
                    maxlength="10" required>
 
-            <label>Email Address</label>
+            <label>Email Address (Demo)</label>
             <input type="email"
                    name="passengers[<?= $i ?>][email]"
+                   placeholder="passenger@example.com"
                    maxlength="100" required>
 
         </div>
@@ -532,7 +559,7 @@ button, .btn {
             <button type="submit"
                     name="confirm_booking" value="1">
 
-                Confirm Booking
+                Confirm Demo Booking
 
             </button>
 

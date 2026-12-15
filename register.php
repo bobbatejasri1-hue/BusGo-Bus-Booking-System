@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once "config/db.php";
@@ -16,7 +15,6 @@ function field($key) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
     $name = trim(field("name"));
     $email = trim(field("email"));
     $phone = trim(field("phone"));
@@ -24,60 +22,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $confirm = field("confirm_password");
 
     if (!hash_equals($_SESSION['csrf_token'], field("csrf_token"))) {
-
         $message = "Invalid request. Please refresh the page.";
-
     } elseif ($name === "" || mb_strlen($name) > 100) {
-
         $message = "Please enter a valid name.";
-
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)
               || strlen($email) > 100) {
-
         $message = "Please enter a valid email address.";
-
     } elseif (!preg_match('/^[0-9]{10}$/', $phone)) {
-
-        $message = "Enter a valid 10-digit mobile number.";
-
+        $message = "Enter a fictional 10-digit mobile number.";
     } elseif (strlen($password) < 8 ||
               strlen($password) > 72 ||
               str_contains($password, "\0")) {
-
         $message = "Password must be 8 to 72 bytes long.";
-
     } elseif ($password !== $confirm) {
-
         $message = "Passwords do not match.";
-
     } else {
-
-        $hashed_password = password_hash(
-            $password, PASSWORD_DEFAULT
-        );
-
+        $hashed_password = password_hash($password, PASSWORD_DEFAULT);
         try {
             $stmt = $conn->prepare(
-                "INSERT INTO users
-                (name, email, password, phone)
-                VALUES (?, ?, ?, ?)"
+                "INSERT INTO users (name, email, password, phone)
+                 VALUES (?, ?, ?, ?)"
             );
-
-            $stmt->bind_param(
-                "ssss",
-                $name,
-                $email,
-                $hashed_password,
-                $phone
-            );
-
+            $stmt->bind_param("ssss", $name, $email, $hashed_password, $phone);
             $stmt->execute();
-
             $success = true;
             $message = "Registration successful!";
-
         } catch (mysqli_sql_exception $e) {
-
             if ($e->getCode() === 1062) {
                 $message = "Email already registered.";
             } else {
@@ -87,22 +57,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Register - BusGo</title>
-
+<title>Register - BusGo Academic Demo</title>
 <style>
-
-* {
-    box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -113,7 +75,6 @@ body {
     justify-content: center;
     padding: 20px;
 }
-
 .register-box {
     background: white;
     padding: 35px;
@@ -122,139 +83,81 @@ body {
     max-width: 450px;
     box-shadow: 0 10px 40px #00000030;
 }
-
-.logo {
-    text-align: center;
-    color: #2563eb;
-    font-size: 30px;
-    font-weight: bold;
-}
-
-h2 {
-    text-align: center;
-    color: #10243e;
-    margin-bottom: 25px;
-}
-
-label {
-    font-weight: bold;
-    color: #334155;
-}
-
-input {
-    width: 100%;
-    padding: 12px;
-    margin: 8px 0 16px;
-    border: 1px solid #cbd5e1;
+.logo { text-align: center; color: #2563eb; font-size: 30px; font-weight: bold; }
+h2 { text-align: center; color: #10243e; margin-bottom: 25px; }
+.demo-notice {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
     border-radius: 8px;
-    font-size: 15px;
-}
-
-button {
-    width: 100%;
-    background: #2563eb;
-    color: white;
     padding: 14px;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
+    margin-bottom: 20px;
+    color: #10243e;
+    font-size: 13px;
+    line-height: 1.6;
 }
-
-button:hover {
-    background: #1d4ed8;
+.demo-notice strong { display: block; margin-bottom: 5px; text-align: center; }
+.demo-notice p { margin: 0; }
+label { font-weight: bold; color: #334155; }
+input {
+    width: 100%; padding: 12px; margin: 8px 0 16px;
+    border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px;
 }
-
-.message {
-    padding: 12px;
-    margin-bottom: 15px;
-    border-radius: 8px;
-    text-align: center;
+button {
+    width: 100%; background: #2563eb; color: white;
+    padding: 14px; border: none; border-radius: 8px;
+    font-size: 16px; font-weight: bold; cursor: pointer;
 }
-
-.success {
-    background: #dcfce7;
-    color: #166534;
-}
-
-.error {
-    background: #fee2e2;
-    color: #991b1b;
-}
-
-.home-link {
-    text-align: center;
-    margin-top: 20px;
-}
-
-a {
-    color: #2563eb;
-    text-decoration: none;
-}
-
+button:hover { background: #1d4ed8; }
+.message { padding: 12px; margin-bottom: 15px; border-radius: 8px; text-align: center; }
+.success { background: #dcfce7; color: #166534; }
+.error { background: #fee2e2; color: #991b1b; }
+.home-link { text-align: center; margin-top: 20px; }
+a { color: #2563eb; text-decoration: none; }
 </style>
 </head>
-
 <body>
-
 <div class="register-box">
-
     <div class="logo">🚌 BusGo</div>
-
     <h2>Create Your Account</h2>
-
+    <div class="demo-notice">
+        <strong>Academic Project - Educational Demo Only</strong>
+        <p>BusGo is a student project, not a real bus booking service. No real payments or travel reservations are processed. Use a fictional name, email (for example, demo@example.com), a fictional phone number (for example, 0000000000), and a unique demo password. Do not enter real personal information or reuse an existing password.</p>
+    </div>
     <?php if ($message !== ""): ?>
-
         <div class="message <?= $success ? 'success' : 'error' ?>">
             <?= htmlspecialchars($message, ENT_QUOTES, "UTF-8") ?>
         </div>
-
     <?php endif; ?>
-
     <?php if (!$success): ?>
-
     <form method="POST">
-
         <input type="hidden" name="csrf_token"
                value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
-
-        <label>Full Name</label>
-        <input type="text" name="name"
-               placeholder="Enter your name"
-               maxlength="100" required>
-
-        <label>Email Address</label>
-        <input type="email" name="email"
-               placeholder="Enter your email"
-               maxlength="100" required>
-
-        <label>Mobile Number</label>
-        <input type="tel" name="phone"
-               placeholder="Enter mobile number"
-               pattern="[0-9]{10}" maxlength="10" required>
-
-        <label>Password</label>
-        <input type="password" name="password"
-               placeholder="Minimum 8 characters"
+        <label for="name">Full Name (Demo)</label>
+        <input id="name" type="text" name="name"
+               placeholder="Enter a fictional name" maxlength="100" required>
+        <label for="email">Email Address (Demo)</label>
+        <input id="email" type="email" name="email"
+               placeholder="demo@example.com" maxlength="100" required>
+        <label for="phone">Mobile Number (Demo)</label>
+        <input id="phone" type="tel" name="phone"
+               placeholder="0000000000" pattern="[0-9]{10}" maxlength="10" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password"
+               placeholder="Create a unique demo password"
                minlength="8" autocomplete="new-password" required>
-
-        <label>Confirm Password</label>
-        <input type="password" name="confirm_password"
-               placeholder="Confirm your password"
+        <label for="confirm_password">Confirm Password</label>
+        <input id="confirm_password" type="password" name="confirm_password"
+               placeholder="Confirm your demo password"
                autocomplete="new-password" required>
-
         <button type="submit">Register</button>
-
     </form>
-
     <?php endif; ?>
-
     <div class="home-link">
+        <?php if ($success): ?>
+            <p><a href="login.php">Continue to Login</a></p>
+        <?php endif; ?>
         <a href="index.php">← Back to Home</a>
     </div>
-
 </div>
-
 </body>
 </html>

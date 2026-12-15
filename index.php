@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once "config/db.php";
@@ -69,7 +68,8 @@ if ($searched) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>BusGo - Online Bus Booking</title>
+<title>BusGo - Academic Bus Booking Demo</title>
+<meta name="description" content="BusGo is an academic bus booking simulation. No real travel reservations or payments.">
 
 <style>
 * {
@@ -121,6 +121,23 @@ nav a {
 .hero p {
     font-size: 18px;
     color: #dbeafe;
+}
+
+.demo-notice {
+    max-width: 760px;
+    margin: 22px auto 0;
+    padding: 14px 18px;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #10243e;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.demo-notice strong {
+    display: block;
+    margin-bottom: 4px;
 }
 
 .search-box {
@@ -319,7 +336,14 @@ footer {
 
 <section class="hero">
     <h1>Your Journey Starts Here</h1>
-    <p>Find your bus, choose your seat and plan your journey.</p>
+    <p>Explore bus routes, select seats and try a simulated booking.</p>
+    <div class="demo-notice" role="note">
+        <strong>Academic Project - Educational Demo Only</strong>
+        BusGo is a student project, not a real bus booking service.
+        All routes, fares and tickets are for demonstration only.
+        No real payments or travel reservations are processed.
+        Please use fictional passenger details and a unique demo password.
+    </div>
 </section>
 
 <div class="search-box" id="search">
@@ -457,6 +481,11 @@ footer {
 <section class="container" id="about">
 
     <h2 style="text-align:center;">Why Choose BusGo?</h2>
+    <p style="text-align:center; margin:0 auto 22px; max-width:760px; line-height:1.6; color:#475569;">
+        BusGo demonstrates a full-stack bus reservation workflow using PHP and MySQL,
+        including sample schedules, seat availability and downloadable demo tickets.
+        It is not affiliated with any real transport operator.
+    </p>
 
     <div class="features">
 
@@ -484,7 +513,8 @@ footer {
 
 <footer>
     <p>&copy; <?= date('Y') ?> BusGo | Online Bus Booking System</p>
-    <p style="margin-top:10px;">Academic Full Stack Project</p>
+    <p style="margin-top:10px;">Academic Full Stack Project | Educational Demo Only</p>
+    <p style="margin-top:8px;">No real payments or valid travel tickets.</p>
 </footer>
 
 </body>
